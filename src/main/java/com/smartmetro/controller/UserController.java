@@ -24,19 +24,10 @@ public class UserController {
 
     // http://localhost:9090/api/v1/users GET
     @GetMapping
-    public ResponseEntity<List<UserTO>> findAll(){
+    public ResponseEntity<List<UserTO>> findAll() throws UserNotFoundException{
         log.info("Inside the UserController.findAll");
-        List<UserTO> userTOS;
-        try{
-            userTOS = userService.findAll();
-            log.info("User count:{}", userTOS.size());
-        } catch (UserNotFoundException ex){
-            log.error("User details not found", ex);
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        } catch (Exception ex){
-            log.error("Exception while fetching the user details", ex);
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+        List<UserTO> userTOS = userService.findAll();
+        log.info("User count:{}", userTOS.size());
 
         log.info("End of UserController.findAll");
         return new ResponseEntity<>(userTOS, HttpStatus.OK);
