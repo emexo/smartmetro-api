@@ -2,13 +2,10 @@ package com.smartmetro.controller;
 
 
 import com.smartmetro.exception.UserNotFoundException;
-import com.smartmetro.model.UserRequest;
 import com.smartmetro.model.UserTO;
 import com.smartmetro.service.UserService;
-import jakarta.persistence.criteria.CriteriaBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,29 +22,24 @@ public class UserController {
         this.userService = userService;
     }
 
-    // http://localhost:8080/api/v1/users GET
+    // http://localhost:9090/api/v1/users GET
     @GetMapping
-    public ResponseEntity<List<UserTO>> getAllUsers() throws UserNotFoundException{
-        log.info("Inside the UserController.getAllUsers");
-        List<UserTO> userTOS = userService.getAllUsers();
+    public ResponseEntity<List<UserTO>> findAll(){
+        log.info("Inside the UserController.findAll");
+        List<UserTO> userTOS;
+        try{
+            userTOS = userService.findAll();
+            log.info("User count:{}", userTOS.size());
+        } catch (UserNotFoundException ex){
+            log.error("User details not found", ex);
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        } catch (Exception ex){
+            log.error("Exception while fetching the user details", ex);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
 
-        log.info("Successfully retrieved the list of users from UserController.getAllUsers, total users found: {}", userTOS.size());
-        log.info("Returning the list of users from UserController.getAllUsers");
-        return ResponseEntity.ok(userTOS);
-    }
-
-
-
-    // http://localhost:8080/api/v1/users POST
-    @PostMapping
-    public ResponseEntity<Integer> save(@RequestBody UserRequest userRequest) throws UserNotFoundException{
-        log.info("Inside the UserController.save, userRequest:{}", userRequest);
-
-        int userId = userService.save(userRequest);
-        log.info("Saved User, userTO:{}", userId);
-
-        log.info("End of UserController.save");
-        return ResponseEntity.status(HttpStatus.CREATED).body(userId);
+        log.info("End of UserController.findAll");
+        return new ResponseEntity<>(userTOS, HttpStatus.OK);
     }
 
 }
