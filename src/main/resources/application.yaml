@@ -24,9 +24,3 @@ management:
   endpoint:
     health:
       show-details: always
-
-
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:1090/eureka/

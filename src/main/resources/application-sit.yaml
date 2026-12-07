@@ -1,8 +1,4 @@
-server:
-  port: 9095
-
 spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5433/postgres
-    username: postgres
-    password: root
+  mongodb:
+    uri: mongodb+srv://regussm:pA3a0RCt2RI5cewM@emexo.en2dxtv.mongodb.net
+    database: smartmetro
